@@ -50,14 +50,14 @@ WATER_REPEAT_CLEAR_SECONDS = 3600     # "keeps going low" fault clears after thi
 WATER_MAX_FAILED_TRIES = 3
 WATER_FAIL_LOCKOUT_SECONDS = 1800
 WATER_CHECK_INTERVAL = 1.0            # how often the water watcher thread looks at the float
-WATER_LOW_HOLD_SECONDS = 900          # trough must read LOW this long before any refill (900 = 15 min, 1800 = 30 min)
+WATER_LOW_HOLD_SECONDS = 300         # trough must read LOW this long before any refill (900 = 15 min, 1800 = 30 min)
 WATER_NORMAL_RESET_SECONDS = 10       # must read normal this long to cancel the low timer
-WATER_FAULT_CLEAR_SECONDS = 120       # trough must stay normal this long to clear a "not filling" fault
+WATER_FAULT_CLEAR_SECONDS = 60       # trough must stay normal this long to clear a "not filling" fault
 
 # ---- Feed (plate / load cell) ----
 FEED_HYSTERESIS_PERCENT = 5
 FEED_ALERT_CONFIRM_READS = 10         # (unused now - see FEED_LOW_CONFIRM_SECONDS)
-FEED_LOW_CONFIRM_SECONDS = 600        # plate must stay below the low threshold this long before "Low Feed" fires
+FEED_LOW_CONFIRM_SECONDS = 300        # plate must stay below the low threshold this long before "Low Feed" fires
 LOAD_CELL_MAX_GRAMS = 5000            # your 5 kg cell
 ALLOW_EXCEED_CAPACITY = True
 
@@ -66,7 +66,7 @@ FAST_READ_INTERVAL = 1    # feed weight + water level
 SLOW_READ_INTERVAL = 10   # temperature + humidity (DHT22) + feed container (ultrasonic)
 
 # Feed low threshold default
-DEFAULT_FEED_LOW = 20
+DEFAULT_FEED_LOW = 10
 
 # Hysteresis (prevents relay chattering)
 TEMP_HYSTERESIS = 0.1     # degrees
@@ -95,24 +95,24 @@ FEED_BIN_LOW_PERCENT = 20
 FEED_BIN_EMPTY_PERCENT = 5
 FEED_BIN_HYSTERESIS_PERCENT = 5
 FEED_BIN_FULL_PERCENT = 80        # at or above this the LCD / app says "Full", below it "Normal"
-FEED_BIN_LOW_CONFIRM_SECONDS = 10     # must read low/empty this long (straight) before it counts
-FEED_BIN_REFILL_CONFIRM_SECONDS = 60   # must read OK this long before "refilled" is announced
+FEED_BIN_LOW_CONFIRM_SECONDS = 300    # must read low/empty this long (straight) before it counts
+FEED_BIN_REFILL_CONFIRM_SECONDS = 300    # must read OK this long before "refilled" is announced
 
 # ---- Water container (second float) ----
-WATER_BIN_LOW_CONFIRM_SECONDS = 10    # must read low this long (straight) before the alert / "Low" status
-WATER_BIN_REFILL_CONFIRM_SECONDS = 60  # must read OK this long before "refilled" is announced
+WATER_BIN_LOW_CONFIRM_SECONDS = 300   # must read low this long (straight) before the alert / "Low" status
+WATER_BIN_REFILL_CONFIRM_SECONDS = 300  # must read OK this long before "refilled" is announced
 # (auto-refill still refuses to run the instant the container float reads empty - that protects the pump)
 
 # ---- Servo safety ----
 SERVO_HANDOFF_SECONDS = 0.5            # gap after one servo closes before the other may open
-FEED_SERVO_MAX_OPEN_SECONDS = 15       # watchdog: one continuous feed-servo open longer than this = stuck
+FEED_SERVO_MAX_OPEN_SECONDS = 10       # watchdog: one continuous feed-servo open longer than this = stuck
 WATER_SERVO_MAX_OPEN_SECONDS = 350     # watchdog: one continuous water-servo open longer than this = stuck
 FEED_FAIL_MIN_REQUEST_G = 10           # only judge the feed servo on dispenses of at least this many grams
 FEED_FAIL_CONFIRM_DISPENSES = 2        # this many dispenses in a row with ~no feed out = servo/hopper fault
 
 # ---- Component health ----
 COMPONENT_FAULT_CONFIRM_SECONDS = 10     # (the "no reading" limits below already wait long enough)
-COMPONENT_RECOVER_CONFIRM_SECONDS = 120  # must be good this long before "recovered" (keep above the 60 s boot grace)
+COMPONENT_RECOVER_CONFIRM_SECONDS = 70  # must be good this long before "recovered" (keep above the 60 s boot grace)
 COMPONENT_REALERT_COOLDOWN_SECONDS = 3600  # a part that faults again within this time is NOT re-notified
 ALERT_REPEAT_COOLDOWN_SECONDS = 1800       # same alert type (temp / humidity / low feed) is not re-sent within this time
 
