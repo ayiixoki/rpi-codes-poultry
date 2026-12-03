@@ -13,9 +13,7 @@ POLL_MS = 50             # how often the dashboard refreshes from shared_state.j
 STALE_SECONDS = 15       # if shared_state.json is older than this, main.py is assumed down
 HEARTBEAT_EVERY = 5      # seconds between heartbeat file writes
 
-# Fallback only, used until the first shared_state.json read arrives with
-# the live feed_capacity_grams value (set by the user in the app's
-# Settings screen). Not the source of truth.
+# Fallback only, used until the first shared_state.json read arrives with the real feed capacity.
 FEED_CAPACITY_GRAMS = 200
 
 ASSETS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")

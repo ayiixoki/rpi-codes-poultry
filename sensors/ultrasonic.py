@@ -4,7 +4,7 @@ import RPi.GPIO as GPIO
 import config
 
 # HC-SR04 on top of the feed container, facing down at the feed.
-# Pins are BCM (GPIO) numbers. Set them in config.py (defaults below).
+
 TRIG_PIN = getattr(config, "ULTRASONIC_TRIG_PIN", 23)
 ECHO_PIN = getattr(config, "ULTRASONIC_ECHO_PIN", 12)
 
